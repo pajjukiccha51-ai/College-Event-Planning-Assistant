@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Assistant</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f5f9;
+        }
+
+        .main-card {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .heading {
+            color: #243b70;
+            font-weight: bold;
+        }
+
+        .btn-custom {
+            background: #243b70;
+            color: white;
+        }
+
+        .btn-custom:hover {
+            background: #17284f;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="main-card">
+
+        <h2 class="text-center heading">College Event Planning Assistant</h2>
+
+        <p class="text-center text-muted">
+            Enter your event details to generate an AI-powered proposal.
+        </p>
+
+        <hr>
+
+        <form action="/generate" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Event Name</label>
+                <input type="text" name="eventName"
+                       class="form-control"
+                       placeholder="Example: Annual College Fest"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Event Type</label>
+                <select name="eventType" class="form-select" required>
+                    <option value="">Select Event Type</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Seminar">Seminar</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Number of Participants</label>
+                <input type="number" name="participants"
+                       class="form-control"
+                       min="1"
+                       placeholder="Example: 200"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Estimated Budget (Rs.)</label>
+                <input type="number" name="budget"
+                       class="form-control"
+                       min="1"
+                       step="0.01"
+                       placeholder="Example: 25000"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Venue Requirements</label>
+                <textarea name="venue"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Example: Auditorium with projector and sound system"
+                          required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Event Description</label>
+                <textarea name="description"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Describe your event and activities"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-custom w-100">
+                Generate Event Proposal
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
